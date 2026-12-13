@@ -11,7 +11,7 @@ import { openCard } from './collection.js';
 import { debounce } from './ui.js';
 import { t } from './i18n.js';
 import { saveTxt, shareTxt, pickTxt, safeName } from './files.js';
-import { banInfo, BAN_LIST_DATE } from './bans.js';
+import { banInfo, banDate } from './bans.js';
 
 const MAIN_TYPES = ['Unit', 'Spell', 'Gear'];
 let root;
@@ -78,7 +78,7 @@ export function validate(d) {
   const all = [d.legendId, d.championId, ...Object.keys(d.main), ...Object.keys(d.runes), ...d.battlefields, ...Object.keys(d.side || {})]
     .filter(Boolean).map(card).filter(Boolean);
   const banned = [...new Set(all.filter(c => banInfo(c) === 'standard').map(c => c._base))];
-  out.push({ ok: !banned.length, text: banned.length ? t('Prohibidas: {list}', { list: banned.join(', ') }) : t('Sin cartas prohibidas (lista del {date})', { date: BAN_LIST_DATE }) });
+  out.push({ ok: !banned.length, text: banned.length ? t('Prohibidas: {list}', { list: banned.join(', ') }) : t('Sin cartas prohibidas (lista del {date})', { date: banDate() }) });
   const ban2 = [...new Set(all.filter(c => banInfo(c) === '2v2').map(c => c._base))];
   if (ban2.length) out.push({ ok: true, warn: true, text: t('Prohibida sólo en 2v2: {list}', { list: ban2.join(', ') }) });
   return out;

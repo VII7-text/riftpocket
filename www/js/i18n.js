@@ -203,6 +203,7 @@ const EN = {
   'El banquillo admite 10 cartas como máximo': 'The sideboard holds 10 cards at most', 'Con prohibidas': 'Has bans',
   'Prohibida en 2v2': 'Banned in 2v2', 'Prohibida en Standard': 'Banned in Standard',
   'Prohibida en 2v2 Constructed': 'Banned in 2v2 Constructed', 'Prohibida en Constructed (Standard y 2v2)': 'Banned in Constructed (Standard and 2v2)',
+  'Lista de cartas prohibidas actualizada ({date})': 'Banned list updated ({date})', '{n} cartas nuevas añadidas a la base': '{n} new cards added to the database',
   'Te faltan': 'Missing', 'Cargar archivo .txt': 'Load .txt file', 'Guardado en {path}': 'Saved to {path}',
   'No se pudo guardar: {msg}': 'Could not save: {msg}', 'Guardar como .txt': 'Save as .txt', 'Compartir .txt': 'Share .txt',
   'No se pudo compartir: {msg}': 'Could not share: {msg}', '¡Tienes todas las cartas de este mazo!': 'You own every card in this deck!',

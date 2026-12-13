@@ -2,6 +2,7 @@
 import { h, icon, sheet, toast } from './ui.js';
 import { t, lang, setLang } from './i18n.js';
 import { loadAll, state, syncCards } from './data.js';
+import { loadBans, banDate } from './bans.js';
 import { initCounter, render as renderCounter, leaveCounter } from './counter.js';
 import { renderCollection } from './collection.js';
 import { renderScanner, stopScanner } from './scanner.js';
@@ -70,9 +71,21 @@ async function start() {
   route();
   document.getElementById('splash').classList.add('gone');
   window.__rp = state; // depuración
-  // Base de cartas de una versión anterior (sin iconos en el texto): se actualiza sola en segundo plano
-  if (state.needsResync && navigator.onLine) {
-    setTimeout(() => syncCards().then(() => { state.needsResync = false; toast(t('Base de cartas actualizada')); }).catch(() => {}), 1500);
+  // Lista de prohibidas: copia guardada + la última de GitHub (si hay internet)
+  loadBans().then(changed => { if (changed && state.cards.length) toast(t('Lista de cartas prohibidas actualizada ({date})', { date: banDate() })); });
+  // Base de cartas: se actualiza sola en segundo plano si tiene más de 7 días (o si es de una versión antigua)
+  const week = 7 * 24 * 3600 * 1000;
+  const old = state.lastSync && Date.now() - new Date(state.lastSync).getTime() > week;
+  if (state.cards.length && navigator.onLine && (state.needsResync || old)) {
+    setTimeout(async () => {
+      const before = new Set(state.cards.map(c => c.id));
+      try {
+        await syncCards();
+        state.needsResync = false;
+        const added = state.cards.filter(c => !before.has(c.id)).length;
+        if (added) toast(t('{n} cartas nuevas añadidas a la base', { n: added }));
+      } catch {}
+    }, 2500);
   }
 }
 start();
