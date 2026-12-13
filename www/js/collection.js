@@ -1,6 +1,7 @@
 // Colección: base de cartas, filtros, ficha de carta y cantidades (normal / foil).
 import { t, locale } from './i18n.js';
 import { renderCardText } from './cardtext.js';
+import { banInfo } from './bans.js';
 import { debounce } from './ui.js';
 import { h, icon, sheet, toast, cardTile, cardImg, domainPips, emptyState } from './ui.js';
 import {
@@ -201,6 +202,7 @@ function detailBody(card) {
         card.classification?.supertype ? h('span', {}, card.classification.supertype) : null,
         h('span', {}, card.classification?.rarity ? rarityName(card.classification.rarity) : ''),
         h('span', { class: 'code' }, (card.riftbound_id || '').toUpperCase())),
+      banInfo(card) ? h('div', { class: 'ban-note' }, icon('warn', 16), ' ', banInfo(card) === '2v2' ? t('Prohibida en 2v2 Constructed') : t('Prohibida en Constructed (Standard y 2v2)')) : null,
       h('div', { class: 'cd-stats' },
         a.energy != null ? h('span', { class: 'st energy' }, h('b', {}, a.energy), t('Energía')) : null,
         a.power != null ? h('span', { class: 'st power' }, h('b', {}, a.power), t('Poder')) : null,

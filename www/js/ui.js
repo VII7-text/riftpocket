@@ -1,6 +1,7 @@
 // Utilidades de interfaz: creación de elementos, iconos, avisos y hojas modales.
 import { DOMAINS, domainsOf, imageOf, imgUrl, owned, domainName } from './data.js';
 import { t } from './i18n.js';
+import { banInfo } from './bans.js';
 
 // Espera a que el usuario deje de escribir antes de buscar
 export function debounce(fn, ms = 160) {
@@ -83,6 +84,8 @@ export function cardImg(card, cls = '') {
   const fallback = h('div', { class: 'card-fallback' },
     h('span', { class: 'cf-name' }, card.name), domainPips(card, 10));
   const wrap = h('div', { class: `card-img ${cls} ${card.orientation === 'landscape' ? 'landscape' : ''}` }, fallback);
+  const ban = banInfo(card);
+  if (ban) wrap.append(h('span', { class: 'ban-ribbon' + (ban === '2v2' ? ' duo' : ''), title: ban === '2v2' ? t('Prohibida en 2v2') : t('Prohibida en Standard') }, ban === '2v2' ? 'BAN 2v2' : 'BAN'));
   if (url) {
     const img = h('img', { loading: 'lazy', alt: card.name, src: url, decoding: 'async', fetchpriority: 'low' });
     img.addEventListener('load', () => wrap.classList.add('loaded'));
