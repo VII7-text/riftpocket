@@ -1,0 +1,13 @@
+{
+	"appId": "com.riftpocket.app",
+	"appName": "RiftPocket",
+	"webDir": "www",
+	"android": {
+		"backgroundColor": "#060b14"
+	},
+	"plugins": {
+		"CapacitorHttp": {
+			"enabled": true
+		}
+	}
+}
