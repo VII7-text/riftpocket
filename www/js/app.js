@@ -1,6 +1,7 @@
 // Arranque y navegación por pestañas (hash router).
 import { h, icon, sheet, toast } from './ui.js';
 import { t, lang, setLang } from './i18n.js';
+import { THEMES, currentTheme, applyTheme } from './themes.js';
 import { loadAll, state, syncCards } from './data.js';
 import { loadBans, banDate } from './bans.js';
 import { initCounter, render as renderCounter, leaveCounter } from './counter.js';
@@ -53,12 +54,23 @@ function openAppSettings() {
       [['es', 'Español'], ['en', 'English']].map(([code, name]) =>
         h('button', { class: lang === code ? 'on' : '', onclick: () => { if (code !== lang) setLang(code); } }, name))),
     h('p', { class: 'muted small' }, t('La app se recargará para aplicar el idioma.')),
+    h('label', { class: 'lbl' }, t('Tema')),
+    h('div', { class: 'theme-grid' }, THEMES.map(th => h('button', {
+      class: 'theme-card' + (currentTheme() === th.id ? ' on' : ''), 'data-id': th.id,
+      onclick: e => {
+        applyTheme(th.id);
+        e.currentTarget.parentNode.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('on', c.dataset.id === th.id));
+      },
+    },
+      h('span', { class: 'th-swatch', style: { background: th.sw[0] } }, th.sw.slice(1).map(c => h('i', { style: { background: c } }))),
+      h('b', {}, th.name), h('small', {}, t(th.es))))),
     h('label', { class: 'lbl' }, t('Acerca de')),
     h('p', { class: 'muted small' }, 'RiftPocket 1.0 · ', t('App no oficial hecha por fans. Riftbound y League of Legends son marcas de Riot Games. Datos de cartas: Riftcodex.')));
-  sheet(t('Ajustes de la app'), body);
+  sheet(t('Ajustes de la app'), body, { full: true });
 }
 
 async function start() {
+  applyTheme(currentTheme());
   buildNav();
   document.getElementById('brand-sigil').append(icon('sparkle', 20));
   const gear = document.getElementById('app-settings');
