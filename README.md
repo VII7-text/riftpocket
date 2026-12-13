@@ -73,6 +73,14 @@ scripts/patch-android.py Reaplica los ajustes nativos si regeneras android/
 Si borras la carpeta `android/` y la regeneras con `npx cap add android`, después ejecuta
 `python3 scripts/patch-android.py` y `python3 scripts/make-icons.py`.
 
+## Actualizaciones automáticas
+
+- **Cartas nuevas:** al abrir la app con internet, si la base de cartas tiene más de 7 días, se actualiza sola en segundo plano y avisa de cuántas cartas nuevas hay. También se puede forzar en Colección → ⚙ → «Actualizar base de cartas».
+- **Cartas prohibidas:** la lista está en **`bans.json`**, en la raíz de este repositorio. La app la descarga al arrancar y la guarda para usarla sin conexión. Cuando Riot publique baneos nuevos, edita `bans.json` en GitHub (lápiz ✏️ → Commit). No hace falta compilar ni reinstalar: los móviles la cogen la próxima vez que abran la app con internet.
+  - Formato de cada carta: `{ "name": "Obelisk of Power", "code": "ogn-284" }`. El `code` es opcional.
+  - `standard`: prohibidas en Standard y 2v2 · `only2v2`: sólo en 2v2 · `updated`: fecha de la lista (AAAA-MM-DD).
+  - La dirección que usa la app está en `www/js/bans.js` (`BANS_URL`). Si cambias el nombre del repositorio o de tu usuario, cámbiala ahí.
+
 ## Datos y límites
 
 - Las cartas e imágenes vienen de la API abierta **Riftcodex** (`api.riftcodex.com`). La primera descarga necesita internet. Después la app funciona sin conexión, aunque las imágenes se cargan cuando hay red y luego quedan en caché.

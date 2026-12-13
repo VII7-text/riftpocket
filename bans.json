@@ -1,0 +1,99 @@
+{
+  "updated": "2026-11-23",
+  "standard": [
+    {
+      "name": "Aspirant's Climb",
+      "code": "ogn-276"
+    },
+    {
+      "name": "Emperor's Dais",
+      "code": "sfd-207"
+    },
+    {
+      "name": "Obelisk of Power",
+      "code": "ogn-284"
+    },
+    {
+      "name": "Reaver's Row",
+      "code": "ogn-285"
+    },
+    {
+      "name": "Star Spring",
+      "code": "unl-215"
+    },
+    {
+      "name": "The Arena's Greatest",
+      "code": "ogn-290"
+    },
+    {
+      "name": "The Dreaming Tree",
+      "code": "ogn-292"
+    },
+    {
+      "name": "Baited Hook",
+      "code": "ogn-242"
+    },
+    {
+      "name": "Dazzling Aurora",
+      "code": "ogn-160"
+    },
+    {
+      "name": "Scrapheap",
+      "code": "ogn-182"
+    },
+    {
+      "name": "Zhonya's Hourglass",
+      "code": "ogn-077"
+    },
+    {
+      "name": "Called Shot",
+      "code": "sfd-122"
+    },
+    {
+      "name": "Fight or Flight",
+      "code": "ogn-168"
+    },
+    {
+      "name": "Stacked Deck",
+      "code": "ogn-183"
+    },
+    {
+      "name": "Brynhir Thundersong",
+      "code": "ogn-026"
+    },
+    {
+      "name": "Draven - Vanquisher",
+      "code": "sfd-020"
+    },
+    {
+      "name": "Ekko - Recurrent",
+      "code": "ogn-110"
+    },
+    {
+      "name": "Nocturne - Horrifying",
+      "code": "ogn-194"
+    },
+    {
+      "name": "Rhasa the Sunderer",
+      "code": "ogn-195"
+    },
+    {
+      "name": "Riven - Broken Blade",
+      "code": "rad-043"
+    },
+    {
+      "name": "Stealthy Pursuer",
+      "code": "ogn-177"
+    },
+    {
+      "name": "Stellacorn Herder",
+      "code": "sfd-048"
+    }
+  ],
+  "only2v2": [
+    {
+      "name": "Master Yi - Wuju Bladesman",
+      "code": "ogs-019"
+    }
+  ]
+}
