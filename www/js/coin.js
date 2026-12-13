@@ -34,12 +34,15 @@ export function flipCoin(players) {
         navigator.vibrate?.([40, 40, 60]);
         result.replaceChildren(icon('crown', 20), ' ', t('Empieza {name}', { name: players[r].name }));
         result.style.color = DOMAINS[players[r].color]?.color || '';
-        btns.replaceChildren(
-          h('button', { class: 'btn ghost', onclick: toss }, t('Repetir')),
-          h('button', { class: 'btn gold', onclick: () => { ov.remove(); resolve(r); } }, t('Aceptar')));
+        // El ganador se aplica automáticamente al caer la moneda
+        done = true; resolve(r);
+        const close = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 250); };
+        btns.replaceChildren(h('button', { class: 'btn gold', onclick: close }, t('Continuar')));
+        setTimeout(close, 2200);
       }, 2300);
     };
-    ov.addEventListener('click', e => { if (e.target === ov) { ov.remove(); resolve(null); } });
+    let done = false;
+    ov.addEventListener('click', e => { if (e.target === ov && !done) { ov.remove(); resolve(null); } });
     requestAnimationFrame(() => { ov.classList.add('open'); setTimeout(toss, 250); });
   });
 }

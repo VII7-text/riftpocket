@@ -193,6 +193,7 @@ const EN = {
   '{n} cartas añadidas a tu colección': '{n} cards added to your collection',
   '¿Quién empieza la partida?': 'Who starts the game?', 'Partida {n}. Elige el jugador que juega el primer turno.': 'Game {n}. Choose the player who takes the first turn.',
   'Elige el jugador o tira la moneda.': 'Pick the player or flip the coin.', 'fin de ronda {n}': 'end of round {n}',
+  'Continuar': 'Continue',
   'Te faltan': 'Missing', 'Cargar archivo .txt': 'Load .txt file', 'Guardado en {path}': 'Saved to {path}',
   'No se pudo guardar: {msg}': 'Could not save: {msg}', 'Guardar como .txt': 'Save as .txt', 'Compartir .txt': 'Share .txt',
   'No se pudo compartir: {msg}': 'Could not share: {msg}', '¡Tienes todas las cartas de este mazo!': 'You own every card in this deck!',

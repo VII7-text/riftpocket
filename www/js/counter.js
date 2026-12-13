@@ -191,7 +191,7 @@ function showVictory(p) {
       h('div', { class: 'btn-row' },
         h('button', { class: 'btn ghost', onclick: () => ov.remove() }, t('Seguir')),
         h('button', { class: 'btn steel', onclick: () => { ov.remove(); showLog(); } }, t('Historial')),
-        h('button', { class: 'btn gold', onclick: () => { ov.remove(); newGame(true); } }, t('Siguiente partida')))));
+        h('button', { class: 'btn gold', onclick: () => { ov.remove(); newGame(true); chooseStarter(); } }, t('Siguiente partida')))));
   if (game.split && p === 1) ov.classList.add('flip');
   document.body.append(ov);
 }
@@ -338,8 +338,6 @@ function openSettings() {
       game.vs = v; save(); render(); e.currentTarget.parentNode.querySelectorAll('button').forEach(b => b.classList.remove('on')); e.currentTarget.classList.add('on');
     } }, v === 8 ? t('8 · 1 contra 1') : t('11 · 2 contra 2')))),
     h('div', { class: 'btn-col' },
-      h('button', { class: 'btn rift', onclick: () => { s.close(); game.split = !game.split; save(); render(); toast(game.split ? t('Pantalla dividida: cara a cara') : t('Vista normal')); } },
-        icon('split', 18), ' ', game.split ? t('Quitar pantalla dividida') : t('Pantalla dividida')),
       h('button', { class: 'btn arcane', onclick: () => { s.close(); chooseStarter(); } }, icon('crown', 18), ' ', t('¿Quién empieza?')),
       h('button', { class: 'btn rift', onclick: () => { s.close(); openClock(); } }, icon('turn', 18), ' ', t('Reloj de ronda')),
       h('button', { class: 'btn steel', onclick: () => { s.close(); showLog(); } }, icon('grimoire', 18), ' ', t('Historial de la partida')),
@@ -353,7 +351,8 @@ const notStarted = () => game.turn === 1 && !(game.events || []).length && !(gam
 function setStarter(r, how) {
   snapshot();
   game.active = r;
-  if (notStarted()) { game.first = r; game.turnStartR = roundElapsed(); }
+  game.first = r;
+  if (notStarted()) game.turnStartR = roundElapsed();
   addLog(how === 'coin' ? t('Moneda: empieza {name}', { name: game.players[r].name }) : t('Empieza {name}', { name: game.players[r].name }));
   save(); render();
 }
@@ -629,7 +628,7 @@ export function render(container) {
           tool('reset', t('Reiniciar'), 'danger', openResetMenu)),
         turnButton(),
         h('div', { class: 'tool-group' },
-          tool('grimoire', t('Historial'), 'arcane', () => showLog()),
+          tool('split', t('Dividir'), 'rift' + (game.split ? ' on' : ''), () => { game.split = !game.split; save(); render(); toast(game.split ? t('Pantalla dividida: cara a cara') : t('Vista normal')); }),
           tool('gear', t('Ajustes'), 'neutral', openSettings)))),
     playerPanel(0));
   root.replaceChildren(view);
